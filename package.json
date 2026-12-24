@@ -1,0 +1,28 @@
+{
+  "name": "airlock-9",
+  "version": "1.0.0",
+  "description": "AIRLOCK-9: Voice-First Orbital Crisis Rescue NPC powered by Twilio ConversationRelay, Voice JS SDK, and Google Gemini",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev:server": "tsx watch server/index.ts",
+    "dev:client": "npm --prefix client run dev",
+    "build": "tsc -p tsconfig.server.json && npm --prefix client run build",
+    "start": "node dist/server/index.js",
+    "test:sim": "tsx scripts/eval-conversation-relay.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "twilio": "^5.5.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.5.14",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
