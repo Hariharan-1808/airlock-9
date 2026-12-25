@@ -443,47 +443,47 @@ export default function App() {
           <div className="vitals-grid">
             <div className="vital-tile">
               <div className="vital-label">Oxygen (O₂)</div>
-              <div className="vital-val" style={{ color: o2 < 14 ? '#fda4af' : '#5eead4' }}>
+              <div className="vital-val" style={{ color: o2 < 14 ? '#be123c' : '#0f766e' }}>
                 {o2.toFixed(1)}%
               </div>
               <div className="vital-bar">
                 <div
                   className="vital-fill"
-                  style={{ width: `${Math.min(100, o2 * 3.5)}%`, background: o2 < 14 ? '#f43f5e' : '#14b8a6' }}
+                  style={{ width: `${Math.min(100, o2 * 3.5)}%`, background: o2 < 14 ? '#e11d48' : '#0f766e' }}
                 />
               </div>
             </div>
 
             <div className="vital-tile">
               <div className="vital-label">CO₂ Buildup</div>
-              <div className="vital-val" style={{ color: co2 > 4 ? '#fcd34d' : '#7dd3fc' }}>
+              <div className="vital-val" style={{ color: co2 > 4 ? '#b45309' : '#0369a1' }}>
                 {co2.toFixed(2)}%
               </div>
               <div className="vital-bar">
                 <div
                   className="vital-fill"
-                  style={{ width: `${Math.min(100, co2 * 10)}%`, background: co2 > 4 ? '#f59e0b' : '#38bdf8' }}
+                  style={{ width: `${Math.min(100, co2 * 10)}%`, background: co2 > 4 ? '#d97706' : '#0284c7' }}
                 />
               </div>
             </div>
 
             <div className="vital-tile">
               <div className="vital-label">Hull Integrity</div>
-              <div className="vital-val" style={{ color: '#6ee7b7' }}>
+              <div className="vital-val" style={{ color: '#047857' }}>
                 {Math.round(hull)}%
               </div>
               <div className="vital-bar">
-                <div className="vital-fill" style={{ width: `${hull}%`, background: '#10b981' }} />
+                <div className="vital-fill" style={{ width: `${hull}%`, background: '#059669' }} />
               </div>
             </div>
 
             <div className="vital-tile">
               <div className="vital-label">Crew Trust</div>
-              <div className="vital-val" style={{ color: '#c4b5fd' }}>
+              <div className="vital-val" style={{ color: '#6d28d9' }}>
                 {trust}/100
               </div>
               <div className="vital-bar">
-                <div className="vital-fill" style={{ width: `${trust}%`, background: '#a78bfa' }} />
+                <div className="vital-fill" style={{ width: `${trust}%`, background: '#7c3aed' }} />
               </div>
             </div>
           </div>
@@ -514,10 +514,10 @@ export default function App() {
 
           <div className="pin-vault">
             <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: '#fcd34d', display: 'flex', alignItems: 'center', gap: 5 }}>
+              <div style={{ fontSize: 11, fontWeight: 800, color: '#b45309', display: 'flex', alignItems: 'center', gap: 5 }}>
                 <KeyRound size={13} /> HUD OVERRIDE PLACARD
               </div>
-              <div style={{ fontSize: 11.5, color: '#cbd5e1', marginTop: 3 }}>
+              <div style={{ fontSize: 11.5, color: '#475569', marginTop: 3 }}>
                 Maya cannot see this code—read aloud or punch DTMF keypad:
               </div>
             </div>
@@ -557,7 +557,7 @@ export default function App() {
                       ? 'ConversationRelay WebSocket active — awaiting order'
                       : 'Channel standby — click Connect Live Radio'}
                 </div>
-                <div style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'var(--mono)' }}>
+                <div style={{ fontSize: 11, color: '#475569', fontFamily: 'var(--mono)' }}>
                   Protocol: wss://.../ws/conversation-relay · Interruption-aware streaming
                 </div>
               </div>
@@ -567,13 +567,13 @@ export default function App() {
           <div className="transcript-box">
             {(!mission || mission.transcript.length === 0) && (
               <div style={{ textAlign: 'center', marginTop: 95, color: '#64748b', fontSize: 13 }}>
-                Click <strong style={{ color: '#5eead4' }}>Connect Live Radio</strong> above (or call your Twilio line) to open emergency comms with Commander Maya Rao.
+                Click <strong style={{ color: '#0f766e' }}>Connect Live Radio</strong> above (or call your Twilio line) to open emergency comms with Commander Maya Rao.
               </div>
             )}
             {mission?.transcript.map((item) => (
               <div key={item.id} className={`msg-card ${item.speaker}`}>
                 <div className="msg-meta">
-                  <strong style={{ color: item.speaker === 'MAYA' ? '#5eead4' : item.speaker === 'CALLER' ? '#93c5fd' : '#fcd34d' }}>
+                  <strong style={{ color: item.speaker === 'MAYA' ? '#0f766e' : item.speaker === 'CALLER' ? '#1d4ed8' : '#b45309' }}>
                     {item.speaker === 'MAYA' ? 'CMDR. MAYA RAO' : item.speaker === 'CALLER' ? 'MISSION CONTROL (YOU)' : item.speaker}
                   </strong>
                   <span>
@@ -685,7 +685,7 @@ export default function App() {
                 .map((ev) => (
                   <div key={ev.id} className="tool-card">
                     <div className="tool-card-head">
-                      <span style={{ color: ev.ok ? '#6ee7b7' : '#fda4af' }}>
+                      <span style={{ color: ev.ok ? '#047857' : '#be123c' }}>
                         {ev.ok ? '✓' : '✕'} {ev.tool}
                       </span>
                       <span style={{ color: '#64748b', fontWeight: 400 }}>{formatTime(ev.ts)}</span>
@@ -706,18 +706,18 @@ export default function App() {
         <div className="modal-backdrop" onClick={() => setShowGuide(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <h2 style={{ margin: 0, fontSize: 18, fontFamily: 'var(--display)', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <ShieldAlert size={18} color="#22d3ee" /> Judge &amp; Caller Testing Guide
+              <h2 style={{ margin: 0, fontSize: 18, fontFamily: 'var(--display)', display: 'flex', alignItems: 'center', gap: 8, color: '#0f172a' }}>
+                <ShieldAlert size={18} color="#0f766e" /> Judge &amp; Caller Testing Guide
               </h2>
               <button className="btn btn-ghost" style={{ padding: 6 }} onClick={() => setShowGuide(false)}>
                 <X size={16} />
               </button>
             </div>
-            <p style={{ fontSize: 13.5, color: '#cbd5e1', lineHeight: 1.55 }}>
+            <p style={{ fontSize: 13.5, color: '#334155', lineHeight: 1.55 }}>
               <strong>AIRLOCK-9</strong> is a real-time Track 2 Voice-First NPC powered by{' '}
               <strong>Twilio ConversationRelay</strong> and <strong>Google Gemini streaming function calling</strong>.
             </p>
-            <ol style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, paddingLeft: 18 }}>
+            <ol style={{ fontSize: 13, color: '#334155', lineHeight: 1.65, paddingLeft: 18 }}>
               <li>Click <strong>Connect Live Radio</strong> (or dial the live Twilio number once upgraded).</li>
               <li>Order Maya to <strong>seal Bay 4 inner bulkhead</strong> to halt rapid oxygen decay.</li>
               <li>Tell her to enable <strong>cryoCoolant</strong> and <strong>auxPower</strong> breakers.</li>
