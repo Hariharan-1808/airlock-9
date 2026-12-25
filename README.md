@@ -2,6 +2,8 @@
 
 Built for the **Twilio Voice AI Hackathon** (**Track 2: The Voice-First NPC**).
 
+**Live App & Mission Control HUD:** [https://airlock-9.onrender.com](https://airlock-9.onrender.com) *(hosted on Render free tier — allow ~45s if waking from idle)*
+
 Commander **Maya Rao (`VANGUARD-7`)** is trapped inside flooded Orbital Station **Bay 4** as oxygen drops and CO₂ climbs. Callers act as **Mission Control** over a live phone call (or Browser Voice Link), coordinating in real time across voice interruptions, cross-media telemetry clues, keypad DTMF overrides, and stateful tool execution to rescue her before oxygen runs out.
 
 ---
